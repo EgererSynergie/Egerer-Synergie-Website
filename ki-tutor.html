@@ -174,6 +174,43 @@
   .kt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
   .kt-note{margin-top:16px;font-size:1rem;color:var(--ink-70);max-width:56ch}
 
+  /* ---------- Hero mit Gesprächsausschnitt ---------- */
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,64px);align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+  .hero-chat{background:var(--card);border-radius:12px;padding:clamp(20px,3vw,28px);display:flex;flex-direction:column;gap:16px}
+  .hero-chat .turn{background:var(--paper);max-width:94%}
+  .hero-chat .t-person{background:transparent}
+  .hero-chat .turn p{font-size:1rem}
+  .hc-head{display:flex;align-items:center;gap:10px;font-size:.8125rem;font-weight:600;color:var(--ink-70)}
+  .hc-dot{width:8px;height:8px;border-radius:50%;background:var(--petrol)}
+  .hc-speaking{display:flex;align-items:center;gap:4px;height:24px;align-self:flex-end}
+  .hc-speaking span{width:3px;height:10px;border-radius:2px;background:var(--ink-45);animation:hcw 1.1s ease-in-out infinite}
+  .hc-speaking span:nth-child(2){animation-delay:.15s}.hc-speaking span:nth-child(3){animation-delay:.3s}.hc-speaking span:nth-child(4){animation-delay:.45s}.hc-speaking span:nth-child(5){animation-delay:.6s}
+  .hc-speaking em{font-style:normal;font-size:.8125rem;color:var(--ink-45);margin-left:8px}
+  @keyframes hcw{0%,100%{height:6px}50%{height:20px}}
+  .hero-chat figcaption{font-size:.75rem;color:var(--ink-45)}
+  /* ---------- Vorher / nachher ---------- */
+  .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,56px)}
+  @media(max-width:760px){.compare{grid-template-columns:1fr}}
+  .cmp-col{border:1px solid var(--line);border-radius:12px;padding:clamp(24px,3vw,32px)}
+  .cmp-col h3{font-size:1.125rem;font-weight:700;margin-bottom:12px;color:var(--ink-70)}
+  .cmp-col ul{list-style:none}
+  .cmp-col li{padding:.7em 0;border-top:1px solid var(--line);color:var(--ink-70);font-size:1rem}
+  .cmp-new{background:var(--card);border-color:var(--card)}
+  .cmp-new h3{color:var(--ink)}
+  .cmp-new li{color:var(--ink)}
+  .cmp-new li::before{content:"//";font-family:"IBM Plex Mono",monospace;font-weight:700;letter-spacing:-.12em;color:var(--amber);margin-right:.6em}
+  /* ---------- Lernanalyse-Ansicht ---------- */
+  .dash{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.5vw,24px);align-self:center}
+  .dash-head{display:flex;justify-content:space-between;gap:12px;font-size:.8125rem;font-weight:600;color:var(--ink-70);margin-bottom:12px}
+  .dash-head span:last-child{color:var(--ink-45);font-weight:500}
+  .dash table{width:100%;border-collapse:collapse;font-size:.9375rem}
+  .dash th{text-align:left;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-45);padding:8px 0;border-bottom:1px solid var(--line)}
+  .dash td{padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+  .dash td:first-child{color:var(--ink-70);padding-right:12px;white-space:nowrap}
+  .amp{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+  .amp-g{background:#5E9C6B}.amp-y{background:#D9A932}.amp-r{background:#C8553D}
+  .dash figcaption{margin-top:12px;font-size:.8125rem;color:var(--ink-70)}
   /* ---------- Dialog-Bühne ---------- */
   .stage{border-top:1px solid var(--line)}
   .stage-tabs{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--line);margin-bottom:clamp(28px,4vw,40px)}
@@ -313,7 +350,8 @@
 <main>
 <!-- ============ 1 KOPFBEREICH ============ -->
 <section class="kt-hero">
-  <div class="wrap reveal">
+  <div class="wrap hero-grid">
+   <div class="reveal">
     <span class="eyebrow">Sprachbasierter KI-Tutor</span>
     <h1>Freies Sprechen für Beruf und Prüfung im 1:1 üben</h1>
     <p class="lead">Ein Übungspartner, der das Gespräch selbst führt, nachfragt und Ihre Lehrkräfte entlastet. Konzipiert und gebaut vom E-Learning-Architekten Daniel Egerer.</p>
@@ -321,6 +359,17 @@
       <a class="btn" href="index.html?anliegen=ki-tutor#kontakt">Zugang zum Prototyp anfragen <span class="arr">&rarr;</span></a>
     </div>
     <p class="kt-note">Eine kurze Nachricht genügt. Sie erhalten dann persönlich den Zugangslink zum Live-Prototyp.</p>
+   </div>
+    <figure class="hero-chat reveal" aria-label="Beispiel eines Übungsgesprächs">
+      <div class="hc-head"><span class="hc-dot" aria-hidden="true"></span><span>Übungsgespräch · Vorstellungsgespräch Lager</span></div>
+      <ol class="turns">
+        <li class="turn t-tutor"><span class="who">Tutor</span><p>„Warum möchten Sie bei uns im Lager arbeiten?“</p></li>
+        <li class="turn t-person"><span class="who">Teilnehmer</span><p>„Ich arbeite gern mit den Händen. Und ich bin immer pünktlich.“</p></li>
+        <li class="turn t-tutor"><span class="who">Tutor</span><p>„Nennen Sie mir ein Beispiel, wo Sie im Team unter Zeitdruck gearbeitet haben.“</p></li>
+      </ol>
+      <div class="hc-speaking" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><em>Teilnehmer spricht …</em></div>
+      <figcaption>Beispiel, gekürzt</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -331,7 +380,27 @@
       <span class="eyebrow">Die Herausforderung</span>
       <h2>Gespräche lernt man nur durch Sprechen.</h2>
     </div>
-    <p class="lead-quote reveal">Vorstellungsgespräch, Fachgespräch, Übergabe im Frühdienst: Solche Gespräche lernt man nur durch Sprechen. Lernvideos, Online-Module und Text-Chatbots helfen dabei kaum. Und in der Gruppe kommt jede Person nur selten selbst zu Wort.</p>
+    <p class="lead-quote reveal">Vorstellungsgespräch, Fachgespräch, Übergabe im Frühdienst: Lernvideos, Online-Module und Text-Chatbots helfen dabei kaum. Und in der Gruppe kommt jede Person nur selten selbst zu Wort.</p>
+    <div class="compare reveal">
+      <div class="cmp-col">
+        <h3>Bisher</h3>
+        <ul>
+          <li>Lernvideos ansehen, Fragen ankreuzen, durch Module klicken</li>
+          <li>Text-Chatbots, die man liest statt spricht</li>
+          <li>Rollenspiele nur im Unterricht, für wenige Personen</li>
+          <li>Wer neu einsteigt, muss erst aufholen</li>
+        </ul>
+      </div>
+      <div class="cmp-col cmp-new">
+        <h3>Mit dem sprachbasierten KI-Tutor</h3>
+        <ul>
+          <li>Frei sprechen in einem echten Gespräch</li>
+          <li>Der Tutor fragt nach und hakt dort ein, wo es stockt</li>
+          <li>Jede Person übt im 1:1 und im eigenen Tempo</li>
+          <li>Eine kurze Einstufung, dann geht es ins aktuelle Thema</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -512,12 +581,19 @@
         <h2>Die Lehrkraft bleibt im Mittelpunkt.</h2>
         <p>Der Tutor entlastet im Unterricht als Dozenten-Assistent und ergänzt die Arbeit Ihrer Lehrkräfte. Nach den Gesprächen sehen Lehrkräfte in einer Übersicht mit Ampel, wer sicher ist, wer wiederholen sollte und wer Unterstützung braucht. Die Bewertung bleibt bei der Lehrkraft.</p>
       </div>
-      <ul class="checklist">
-        <li>Keine Noten</li>
-        <li>Keine automatischen Entscheidungen</li>
-        <li>Keine Auswertung von Gefühlen</li>
-        <li>Nur Pseudonyme</li>
-      </ul>
+      <figure class="dash" aria-label="Beispielansicht der Lernanalyse">
+        <div class="dash-head"><span>Lernanalyse · Kurstag 12</span><span>Beispielansicht</span></div>
+        <table>
+          <thead><tr><th scope="col">Teilnehmende</th><th scope="col">Stand</th></tr></thead>
+          <tbody>
+            <tr><td>Teilnehmer 07</td><td><span class="amp amp-g" aria-hidden="true"></span>sicher</td></tr>
+            <tr><td>Teilnehmerin 03</td><td><span class="amp amp-g" aria-hidden="true"></span>sicher</td></tr>
+            <tr><td>Teilnehmer 11</td><td><span class="amp amp-y" aria-hidden="true"></span>wiederholen: Redemittel Rückfrage</td></tr>
+            <tr><td>Teilnehmerin 05</td><td><span class="amp amp-r" aria-hidden="true"></span>Unterstützung: Fachbegriffe</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Nur Pseudonyme. Keine Noten, keine automatischen Entscheidungen, keine Auswertung von Gefühlen.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
