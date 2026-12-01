@@ -730,7 +730,9 @@
       </div>
     </div>
 
-    <form class="contact reveal" id="contactForm" action="https://formspree.io/f/mwlkrdrd" method="POST" novalidate>
+    <form class="contact reveal" id="contactForm" name="kontakt" action="https://formspree.io/f/mwlkrdrd" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="kontakt">
+      <p class="hp-field" hidden aria-hidden="true"><label>Bitte nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div class="row2">
         <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
@@ -841,11 +843,22 @@
     btn.disabled = true;
     btn.innerHTML = 'Wird gesendet …';
 
-    fetch(f.action, {
-      method: 'POST',
-      body: new FormData(f),
-      headers: { 'Accept': 'application/json' }
-    }).then(function(response){
+    // Auf Netlify (Testadresse *.netlify.app) gehen Anfragen an Netlify Forms,
+    // auf GitHub Pages weiterhin an Formspree. Nach dem Domain-Umzug wird
+    // Formspree entfernt und nur noch Netlify Forms genutzt.
+    const useNetlify = /\.netlify\.app$/.test(location.hostname);
+    const request = useNetlify
+      ? fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(f)).toString()
+        })
+      : fetch(f.action, {
+          method: 'POST',
+          body: new FormData(f),
+          headers: { 'Accept': 'application/json' }
+        });
+    request.then(function(response){
       if(response.ok){
         f.hidden = true;
         successEl.hidden = false;
