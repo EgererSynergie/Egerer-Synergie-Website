@@ -166,7 +166,9 @@
   .ph{border:1.5px dashed var(--ink-45);border-radius:12px;padding:clamp(20px,3vw,32px);color:var(--ink-70);font-size:1rem;display:flex;flex-direction:column;gap:6px}
   .ph strong{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
   .ph-inline{display:inline-block;border:1.5px dashed var(--ink-45);border-radius:6px;padding:.1em .5em;font-size:.875rem;color:var(--ink-70)}
-  .ph-media{aspect-ratio:16/9;max-width:880px;justify-content:center;align-items:flex-start}
+  .kt-shot{background:var(--card);border-radius:12px;padding:clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+  .kt-shot img{width:100%;height:auto;border-radius:8px}
+  .kt-shot figcaption{font-size:.9375rem;color:var(--ink-70);max-width:72ch}
 
   /* ---------- Hero ---------- */
   .kt-hero{padding:clamp(56px,8vw,96px) 0 clamp(56px,8vw,96px)}
@@ -353,11 +355,10 @@
       <h2>So sieht Üben mit dem Tutor aus.</h2>
     </div>
     <div class="media-wrap reveal">
-      <!-- PLATZHALTER: Demo-Video (ca. 60 Sekunden, ungeschnitten) oder Hörprobe hier einsetzen -->
-      <div class="ph ph-media">
-        <strong>Platzhalter</strong>
-        <span>Demo-Video (rund 60 Sekunden) oder Hörprobe „So klingt der Tutor“</span>
-      </div>
+      <figure class="kt-shot">
+        <img src="assets/ki-tutor-screenshot.webp" width="1600" height="688" loading="lazy" decoding="async" alt="Bildschirmansicht eines sprachbasierten KI-Tutors: links eine Szene mit Lernziel und kurzer Anleitung, rechts der Tutor mit der Schaltfläche „Gespräch starten“.">
+        <figcaption>Ansicht aus einer Demo: Der Tutor stellt einen kurzen Fall vor, nennt das Lernziel und führt dann im gesprochenen Dialog durch die Fragen.</figcaption>
+      </figure>
     </div>
     <div class="tiles">
       <article class="tile reveal">
