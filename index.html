@@ -881,6 +881,13 @@
       btn.innerHTML = btnLabel;
     });
   });
+  // Anfrage von der KI-Tutor-Seite: Nachricht im Kontaktformular vorbelegen
+  (() => {
+    const msg = document.getElementById('message');
+    if (msg && !msg.value && new URLSearchParams(location.search).get('anliegen') === 'ki-tutor') {
+      msg.value = 'Ich interessiere mich für den sprachbasierten KI-Tutor und möchte den Live-Prototyp ausprobieren. Bitte senden Sie mir den Zugangslink.';
+    }
+  })();
 </script>
 </body>
 </html>
