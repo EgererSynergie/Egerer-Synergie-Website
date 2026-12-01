@@ -211,17 +211,7 @@
   .amp{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
   .amp-g{background:#5E9C6B}.amp-y{background:#D9A932}.amp-r{background:#C8553D}
   .dash figcaption{margin-top:12px;font-size:.8125rem;color:var(--ink-70)}
-  /* ---------- Dialog-Bühne ---------- */
-  .stage{border-top:1px solid var(--line)}
-  .stage-tabs{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--line);margin-bottom:clamp(28px,4vw,40px)}
-  .stage-tabs button{-webkit-appearance:none;appearance:none;background:none;border:0;cursor:pointer;font-family:"Archivo";font-size:1rem;font-weight:500;color:var(--ink-70);padding:16px 0 12px;border-bottom:2px solid transparent;margin-bottom:-1px}
-  .stage-tabs button:hover{color:var(--petrol)}
-  .stage-tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
-  .stage-tabs button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-  .stage-panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,4vw,56px);align-items:start}
-  .stage-panel[hidden]{display:none}
-  @media(max-width:860px){.stage-panel{grid-template-columns:1fr}}
-  .dialog-note{font-size:.8125rem;color:var(--ink-45);margin-bottom:16px}
+  /* ---------- Gesprächsblasen ---------- */
   .turns{list-style:none;display:flex;flex-direction:column;gap:14px}
   .turn{border-radius:12px;padding:18px 22px;max-width:92%}
   .turn .who{display:block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
@@ -230,15 +220,6 @@
   .t-tutor .who{color:var(--petrol)}
   .t-person{border:1px solid var(--line);align-self:flex-end}
   .t-person .who{color:var(--ink-70)}
-  .stage-ctx{display:flex;flex-direction:column;gap:18px;border-top:1px solid var(--line);padding-top:18px}
-  .stage-ctx dt{font-size:.875rem;font-weight:700;color:var(--ink);margin-bottom:4px}
-  .stage-ctx dd{color:var(--ink-70);font-size:1rem}
-  .ui-proof{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;background:var(--card);border-radius:12px;padding:clamp(20px,3vw,32px)}
-  @media(max-width:760px){.ui-proof{grid-template-columns:1fr}}
-  .ui-proof img{width:100%;height:auto;border-radius:8px}
-  .ui-proof h3{font-size:1.125rem;font-weight:700;margin-bottom:8px}
-  .ui-proof p{color:var(--ink-70);font-size:1rem;margin-bottom:.6em}
-  .ui-proof p.small{font-size:.875rem;color:var(--ink-45);margin-bottom:0}
 
   /* ---------- Kacheln ---------- */
   .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -437,93 +418,6 @@
         <h3>Mehrsprachigkeit</h3>
         <p>Das Gespräch läuft auf Deutsch. Fehlt ein Fachbegriff, klärt der Tutor ihn kurz in der Herkunftssprache und führt dann auf Deutsch weiter.</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 4 BEISPIELE AUS DER PRAXIS ============ -->
-<section class="block" id="beispiele">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Beispiele aus der Praxis</span>
-      <h2>So läuft ein Übungsgespräch ab.</h2>
-      <p>Vier typische Einsätze. Wählen Sie ein Szenario und lesen Sie, wie der Tutor das Gespräch führt.</p>
-    </div>
-    <div class="stage reveal">
-      <div class="stage-tabs" role="tablist" aria-label="Szenario wählen">
-        <button type="button" role="tab" id="tab-bewerbung" aria-controls="panel-bewerbung" aria-selected="true">Bewerbungstraining</button>
-        <button type="button" role="tab" id="tab-pflege" aria-controls="panel-pflege" aria-selected="false" tabindex="-1">Kenntnisprüfung Pflege</button>
-        <button type="button" role="tab" id="tab-ada" aria-controls="panel-ada" aria-selected="false" tabindex="-1">AdA-Fachgespräch</button>
-        <button type="button" role="tab" id="tab-sachkunde" aria-controls="panel-sachkunde" aria-selected="false" tabindex="-1">Sachkunde § 34a</button>
-      </div>
-      <div class="stage-panel" role="tabpanel" id="panel-bewerbung" aria-labelledby="tab-bewerbung">
-        <div class="dialog">
-          <p class="dialog-note">Beispieldialog, gekürzt und zur Veranschaulichung formuliert</p>
-          <ol class="turns">
-            <li class="turn t-tutor"><span class="who">Tutor</span><p>„Guten Tag, schön, dass Sie da sind. Erzählen Sie mir kurz: Warum möchten Sie bei uns im Lager arbeiten?“</p></li>
-            <li class="turn t-person"><span class="who">Teilnehmer</span><p>„Ich arbeite gern mit den Händen. Und ich bin immer pünktlich.“</p></li>
-            <li class="turn t-tutor"><span class="who">Tutor</span><p>„Pünktlichkeit ist uns wichtig. Nennen Sie mir ein Beispiel, wo Sie im Team unter Zeitdruck gearbeitet haben.“</p></li>
-          </ol>
-        </div>
-        <dl class="stage-ctx">
-            <div><dt>Ausgangslage</dt><dd>Teilnehmende einer beruflichen Maßnahme bereiten sich auf echte Vorstellungsgespräche vor, zum Beispiel für eine Stelle im Lager.</dd></div>
-            <div><dt>Was der Tutor trainiert</dt><dd>Antworten mit Beispielen belegen und Nachfragen aushalten. Der Tutor spielt die Arbeitgeberseite und steigert die Schwierigkeit.</dd></div>
-            <div><dt>Entlastung für die Lehrkraft</dt><dd>Jede Person übt im eigenen Tempo. Die Lernanalyse zeigt, wer bei Rückfragen noch unsicher ist.</dd></div>
-        </dl>
-      </div>
-      <div class="stage-panel" role="tabpanel" id="panel-pflege" aria-labelledby="tab-pflege" hidden>
-        <div class="dialog">
-          <p class="dialog-note">Beispieldialog, gekürzt und zur Veranschaulichung formuliert</p>
-          <ol class="turns">
-            <li class="turn t-tutor"><span class="who">Tutor</span><p>„Stellen Sie mir bitte Frau M. vor: 82 Jahre, nach einem Sturz, beginnende Demenz. Welche Pflegeprobleme sehen Sie zuerst?“</p></li>
-            <li class="turn t-person"><span class="who">Teilnehmerin</span><p>„Sie läuft unsicher, und … mir fehlt das Wort. Wenn man weitere Stürze verhindern will?“</p></li>
-            <li class="turn t-tutor"><span class="who">Tutor</span><p>„Das nennt man Sturzprophylaxe. Welche Maßnahmen gehören bei Frau M. dazu?“</p></li>
-          </ol>
-        </div>
-        <dl class="stage-ctx">
-            <div><dt>Ausgangslage</dt><dd>Pflegefachkräfte im Anerkennungsverfahren bereiten die Fallvorstellung für die Kenntnisprüfung vor, auch abends von zu Hause.</dd></div>
-            <div><dt>Was der Tutor trainiert</dt><dd>Fallvorstellung, Fachsprache und das Gespräch mit Angehörigen. Er fragt wie eine Prüferin nach und hakt dort nach, wo es stockt.</dd></div>
-            <div><dt>Entlastung für die Lehrkraft</dt><dd>Die Lehrkraft sieht, wo Fachbegriffe fehlen, und arbeitet gezielt nach.</dd></div>
-        </dl>
-      </div>
-      <div class="stage-panel" role="tabpanel" id="panel-ada" aria-labelledby="tab-ada" hidden>
-        <div class="dialog">
-          <p class="dialog-note">Beispieldialog, gekürzt und zur Veranschaulichung formuliert</p>
-          <ol class="turns">
-            <li class="turn t-tutor"><span class="who">Tutor</span><p>„Sie haben eben eine Unterweisung zur Kommissionierung durchgeführt. Warum haben Sie die Vier-Stufen-Methode gewählt?“</p></li>
-            <li class="turn t-person"><span class="who">Teilnehmer</span><p>„Weil der Auszubildende so Schritt für Schritt lernt.“</p></li>
-            <li class="turn t-tutor"><span class="who">Tutor</span><p>„Gut begründet. Was hätten Sie anders gemacht, wenn er schon Vorkenntnisse gehabt hätte?“</p></li>
-          </ol>
-        </div>
-        <dl class="stage-ctx">
-            <div><dt>Ausgangslage</dt><dd>Angehende Ausbilderinnen und Ausbilder üben das Fachgespräch nach der praktischen Prüfung.</dd></div>
-            <div><dt>Was der Tutor trainiert</dt><dd>Entscheidungen begründen und Alternativen nennen, mit Rückfragen wie im Prüfungsausschuss.</dd></div>
-            <div><dt>Entlastung für die Lehrkraft</dt><dd>Das Fachgespräch lässt sich so oft üben wie nötig, ohne dass dafür Unterrichtszeit im 1:1 nötig ist.</dd></div>
-        </dl>
-      </div>
-      <div class="stage-panel" role="tabpanel" id="panel-sachkunde" aria-labelledby="tab-sachkunde" hidden>
-        <div class="dialog">
-          <p class="dialog-note">Beispieldialog, gekürzt und zur Veranschaulichung formuliert</p>
-          <ol class="turns">
-            <li class="turn t-tutor"><span class="who">Tutor</span><p>„Ein Besucher will ohne Ausweis ins Gebäude und wird laut. Wie gehen Sie vor?“</p></li>
-            <li class="turn t-person"><span class="who">Teilnehmerin</span><p>„Ich sage ihm ruhig, dass er so nicht hineindarf.“</p></li>
-            <li class="turn t-tutor"><span class="who">Tutor</span><p>„Gut, ruhig bleiben ist der erste Schritt. Und auf welcher Grundlage dürfen Sie ihm den Zutritt verweigern?“</p></li>
-          </ol>
-        </div>
-        <dl class="stage-ctx">
-            <div><dt>Ausgangslage</dt><dd>Teilnehmende bereiten den mündlichen Teil der Sachkundeprüfung nach § 34a vor.</dd></div>
-            <div><dt>Was der Tutor trainiert</dt><dd>Prüfungsnahe Fragen zu Recht und Umgang mit Menschen. Der Schwierigkeitsgrad passt sich an.</dd></div>
-            <div><dt>Entlastung für die Lehrkraft</dt><dd>Die Lehrkraft sieht in der Übersicht mit Ampel, wer sicher ist und wer Unterstützung braucht.</dd></div>
-        </dl>
-      </div>
-    </div>
-    <div class="ui-proof reveal">
-      <img src="assets/ki-tutor-screenshot.webp" width="1600" height="688" loading="lazy" decoding="async" alt="Bildschirmansicht eines sprachbasierten KI-Tutors: links eine Szene mit Lernziel und kurzer Anleitung, rechts der Tutor mit der Schaltfläche „Gespräch starten“.">
-      <div>
-        <h3>So sieht der Tutor im Browser aus</h3>
-        <p>Links stehen Szene, Lernziel und eine kurze Anleitung, rechts läuft das Gespräch. Ein Klick genügt, dann fragt der Browser nach dem Mikrofon.</p>
-        <p class="small">Die Ansicht stammt aus einem Pilotprojekt zur Digitalisierung des Theorieunterrichts im Rahmen der Fahrschulreform.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -761,24 +655,6 @@
     document.body.classList.toggle('menu-open', isOpen);
   });
   mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  // Dialog-Bühne: Tabs
-  const tabs = [...document.querySelectorAll('.stage-tabs [role="tab"]')];
-  const selectTab = (tab) => {
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => selectTab(t));
-    t.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      selectTab(next); next.focus(); e.preventDefault();
-    });
-  });
 </script>
 </body>
 </html>
