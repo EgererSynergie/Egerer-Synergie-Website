@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Sprachbasierte KI-Tutoren für Weiterbildung und Prüfungsvorbereitung · Egerer Synergie</title>
+<meta name="description" content="Teilnehmende üben Vorstellungs-, Fach- und Prüfungsgespräche im 1:1 mit einem sprachbasierten KI-Tutor. Konzept, Didaktik und Umsetzung aus einer Hand.">
+<link rel="canonical" href="https://egerer-synergie.de/ki-tutor.html">
+<meta property="og:title" content="Sprachbasierter KI-Tutor · Egerer Synergie">
+<meta property="og:description" content="Teilnehmende üben Vorstellungs-, Fach- und Prüfungsgespräche im 1:1 mit einem sprachbasierten KI-Tutor. Konzept, Didaktik und Umsetzung aus einer Hand.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://egerer-synergie.de/ki-tutor.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Basis: identisch zur Startseite (index.html) ---------- */
+  :root{
+    --paper:#FAF9F7;
+    --paper-2:#F0EEEA;
+    --card:#F0EEEA;
+    --card-pressed:#EEECE8;
+    --ink:#1C1B1A;
+    --ink-70:#5B5854;
+    --ink-45:#7A7772;
+    --line:#E4E1DC;
+    --petrol:#1E22E0;
+    --petrol-deep:#1618B0;
+    --amber:#1E22E0;
+    --focus:#1E22E0;
+    --maxw:1160px;
+    --gap:clamp(64px,9vw,140px);
+  }
+  @media(max-width:600px){:root{--gap:clamp(40px,9vw,64px)}}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink-70);
+    font-family:"Archivo",system-ui,sans-serif;
+    font-weight:400;
+    font-size:1.125rem;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--amber);color:#F7F5EF}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  h1,h2,h3{
+    font-family:"Archivo",sans-serif;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.15;
+    letter-spacing:-.015em;
+  }
+  h1{font-size:clamp(2.4rem,4.8vw,3.5rem);line-height:1.08;letter-spacing:-.02em}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+  .eyebrow{
+    font-family:"Archivo",sans-serif;
+    font-size:.8125rem;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--petrol);
+    display:inline-flex;
+    align-items:center;
+    gap:.6em;
+  }
+  .eyebrow::before{content:"//";color:var(--amber);font-weight:700}
+
+  .btn{
+    font-family:"Archivo",sans-serif;
+    font-weight:600;
+    font-size:.9375rem;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:15px 26px;
+    border-radius:999px;
+    background:var(--petrol);
+    color:#FFFFFF;
+    border:1px solid var(--petrol);
+    cursor:pointer;
+    transition:transform .25s ease,background .25s ease;
+  }
+  .btn:hover{background:var(--petrol-deep);border-color:var(--petrol-deep);transform:translateY(-2px)}
+  .btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .btn .arr{transition:transform .25s ease}
+  .btn:hover .arr{transform:translateX(4px)}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease,background .3s ease;
+  }
+  header.site.scrolled{border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:baseline;gap:10px;font-family:"Archivo";font-weight:600;font-size:1.1875rem;color:var(--ink);letter-spacing:normal}
+  .brand .slash{font-family:"IBM Plex Mono",monospace;font-weight:700;letter-spacing:-.12em;color:var(--amber);font-size:1em}
+  .nav-links{display:flex;align-items:center;gap:clamp(24px,3.2vw,44px)}
+  .nav-links a.navlink{position:relative;font-family:"Archivo";font-size:.875rem;font-weight:500;letter-spacing:.01em;color:var(--ink-70);transition:color .2s;padding-bottom:4px}
+  .nav-links a.navlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--petrol);transform:scaleX(0);transform-origin:right;transition:transform .25s ease}
+  .nav-links a.navlink:hover{color:var(--petrol)}
+  .nav-links a.navlink:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav-links a.navlink[aria-current="page"]{color:var(--ink)}
+  .nav-links a.navlink[aria-current="page"]::after{background:var(--ink);transform:scaleX(1)}
+  @media(max-width:900px){.nav-links a.navlink{display:none}}
+
+  /* ---------- mobile menu ---------- */
+  .menu-toggle{display:none;-webkit-appearance:none;appearance:none;background:none;border:0;padding:8px;cursor:pointer;flex-direction:column;gap:5px;justify-content:center;align-items:center}
+  .menu-toggle span{display:block;width:22px;height:2px;background:var(--ink);transition:transform .25s ease,opacity .2s ease}
+  @media(max-width:900px){.menu-toggle{display:flex}}
+  .mobile-menu{display:none;position:fixed;inset:70px 0 0 0;background:var(--paper);z-index:49;overflow-y:auto}
+  .mobile-menu.open{display:block}
+  .mobile-menu .wrap{padding-top:12px;padding-bottom:24px;display:flex;flex-direction:column}
+  .mobile-menu a.navlink{padding:16px 0;font-family:"Archivo";font-size:1.05rem;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line)}
+  .mobile-menu a.navlink[aria-current="page"]{font-weight:700}
+  .mobile-menu .btn{margin-top:20px;text-align:center;justify-content:center}
+  .menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-toggle.open span:nth-child(2){opacity:0}
+  .menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  body.menu-open{overflow:hidden}
+
+  /* ---------- footer ---------- */
+  footer.site{background:var(--paper);color:var(--ink-45);padding:32px 0;border-top:1px solid var(--line)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:.8125rem;font-family:"Archivo";color:var(--ink-70)}
+  .foot-bottom .slash{color:var(--amber);font-family:"IBM Plex Mono",monospace;font-weight:700;letter-spacing:-.08em}
+  .foot-bottom a{transition:.2s;color:var(--ink-70)}
+  .foot-bottom a:hover{color:var(--ink)}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- Abschnitte (wie Startseite) ---------- */
+  section.block{padding:var(--gap) 0}
+  section.block + section.block{border-top:1px solid var(--line)}
+  .sec-head{max-width:60ch;margin-bottom:clamp(36px,5vw,60px)}
+  .sec-head h2{font-size:clamp(1.7rem,4vw,2rem);margin-top:.5em}
+  .sec-head p{color:var(--ink-70);font-size:1.08rem;margin-top:1em;max-width:56ch}
+  .lead-quote{font-size:clamp(1.15rem,2vw,1.375rem);line-height:1.5;font-weight:500;color:var(--ink);max-width:56ch}
+
+  .link-arrow{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--petrol)}
+  .link-arrow span{border-bottom:1px solid currentColor}
+  .link-arrow:hover{color:var(--petrol-deep)}
+  .link-arrow:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+
+  /* ---------- Platzhalter (vor Livegang ersetzen) ---------- */
+  .ph{border:1.5px dashed var(--ink-45);border-radius:12px;padding:clamp(20px,3vw,32px);color:var(--ink-70);font-size:1rem;display:flex;flex-direction:column;gap:6px}
+  .ph strong{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .ph-inline{display:inline-block;border:1.5px dashed var(--ink-45);border-radius:6px;padding:.1em .5em;font-size:.875rem;color:var(--ink-70)}
+  .ph-media{aspect-ratio:16/9;max-width:880px;justify-content:center;align-items:flex-start}
+
+  /* ---------- Hero ---------- */
+  .kt-hero{padding:clamp(56px,8vw,96px) 0 clamp(56px,8vw,96px)}
+  .kt-hero h1{margin:.45em 0 .45em;max-width:20ch}
+  .kt-hero .lead{max-width:640px;font-size:1.1875rem;color:var(--ink-70)}
+  .kt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+  .kt-hero .ph-inline{margin-top:16px}
+
+  /* ---------- Kacheln ---------- */
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.tiles{grid-template-columns:1fr}}
+  .tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(max-width:760px){.tiles.two{grid-template-columns:1fr}}
+  .tile{background:var(--card);border-radius:12px;padding:clamp(24px,3vw,32px);display:flex;flex-direction:column;gap:10px;min-width:0}
+  .tile h3{font-size:1.125rem;font-weight:700;line-height:1.3}
+  .tile p{color:var(--ink-70);font-size:1rem}
+  .tile .lbl{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol)}
+  .tile dl{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+  .tile dt{font-size:.875rem;font-weight:700;color:var(--ink)}
+  .tile dd{color:var(--ink-70);font-size:1rem}
+  .solution-text{margin-bottom:clamp(36px,5vw,56px)}
+  .media-wrap{margin-bottom:clamp(36px,5vw,56px)}
+
+  /* ---------- Lehrkraft ---------- */
+  .teacher{background:var(--card);border-radius:12px;padding:clamp(36px,5vw,64px);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,4vw,56px)}
+  @media(max-width:860px){.teacher{grid-template-columns:1fr}}
+  .teacher h2{font-size:clamp(1.7rem,4vw,2rem);margin:.5em 0 .6em}
+  .teacher p{color:var(--ink);font-size:1.0625rem;max-width:56ch}
+  .checklist{list-style:none;border-top:1px solid var(--line);align-self:end}
+  .checklist li{padding:.85em 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;display:flex;gap:.7em;align-items:baseline}
+  .checklist li::before{content:"//";font-family:"IBM Plex Mono",monospace;font-weight:700;letter-spacing:-.12em;color:var(--amber)}
+
+  /* ---------- Datenschutz ---------- */
+  .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;align-items:start}
+  @media(max-width:860px){.two-col{grid-template-columns:1fr}}
+  .two-col p{color:var(--ink);font-size:1.0625rem;margin-bottom:1em;max-width:56ch}
+  .plain-list{list-style:none;border-top:1px solid var(--line)}
+  .plain-list li{padding:.85em 0;border-bottom:1px solid var(--line);color:var(--ink-70);font-size:1rem}
+  .plain-list li strong{color:var(--ink);font-weight:600}
+
+  /* ---------- Ablauf (wie Startseite) ---------- */
+  .steps{position:relative;margin-top:clamp(30px,4vw,50px)}
+  .path-line{position:absolute;left:23px;top:12px;bottom:12px;width:2px;background:var(--petrol);opacity:.35}
+  @media(max-width:640px){.path-line{left:19px}}
+  .step{position:relative;padding:0 0 clamp(32px,4vw,48px) 70px}
+  .step:last-child{padding-bottom:0}
+  @media(max-width:640px){.step{padding-left:58px}}
+  .step .node{position:absolute;left:0;top:2px;width:48px;height:48px;border-radius:50%;background:var(--paper);border:2px solid var(--petrol);display:flex;align-items:center;justify-content:center;font-family:"Archivo";font-weight:700;color:var(--petrol);z-index:2}
+  @media(max-width:640px){.step .node{width:40px;height:40px}}
+  .step h3{font-size:clamp(1.2rem,2.2vw,1.5rem);margin-bottom:.3em;padding-top:8px}
+  .step p{color:var(--ink-70);max-width:56ch}
+  .after{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  @media(max-width:760px){.after{grid-template-columns:1fr}}
+
+  /* ---------- Über mich ---------- */
+  .about p{color:var(--ink);font-size:1.0625rem;margin-bottom:1em;max-width:60ch}
+  .about .ph{margin-top:8px;max-width:60ch}
+
+  /* ---------- FAQ (wie Startseite) ---------- */
+  .faq-list{border-top:1px solid var(--line)}
+  details.faq{border-bottom:1px solid var(--line)}
+  details.faq summary{list-style:none;cursor:pointer;padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:"Archivo";font-weight:600;font-size:clamp(1.05rem,1.9vw,1.3rem);color:var(--ink)}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+  details.faq summary .plus{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);position:relative;transition:.25s}
+  details.faq summary .plus::before,details.faq summary .plus::after{content:"";position:absolute;background:var(--petrol);left:50%;top:50%;transition:.25s}
+  details.faq summary .plus::before{width:12px;height:2px;transform:translate(-50%,-50%)}
+  details.faq summary .plus::after{width:2px;height:12px;transform:translate(-50%,-50%)}
+  details.faq[open] summary .plus{background:var(--petrol);border-color:var(--petrol)}
+  details.faq[open] summary .plus::before,details.faq[open] summary .plus::after{background:#fff}
+  details.faq[open] summary .plus::after{transform:translate(-50%,-50%) scaleY(0)}
+  details.faq .ans{padding:0 0 24px;color:var(--ink-70);max-width:68ch;font-size:1.02rem}
+
+  /* ---------- Abschluss ---------- */
+  .kt-cta{border-top:1px solid var(--line);scroll-margin-top:70px}
+  .kt-cta .wrap{padding-top:clamp(64px,8vw,96px);padding-bottom:clamp(72px,10vw,120px);display:flex;flex-direction:column;gap:20px}
+  .kt-cta h2{font-size:clamp(1.8rem,3.4vw,2.25rem);font-weight:700;max-width:24ch}
+  .kt-cta p{color:var(--ink-70);max-width:60ch}
+  .kt-cta .ph{max-width:640px}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="slash">//</span>
+      Egerer Synergie
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a class="navlink" href="index.html#leistungen">Leistungen</a>
+      <a class="navlink" href="ki-tutor.html" aria-current="page">KI-Tutor</a>
+      <a class="navlink" href="index.html#ueber-mich">Über mich</a>
+      <a class="navlink" href="portfolio.html">Portfolio</a>
+      <a class="navlink" href="index.html#stimmen">Kundenstimmen</a>
+      <a class="navlink" href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="wrap">
+    <a class="navlink" href="index.html#leistungen">Leistungen</a>
+    <a class="navlink" href="ki-tutor.html" aria-current="page">KI-Tutor</a>
+    <a class="navlink" href="index.html#ueber-mich">Über mich</a>
+    <a class="navlink" href="portfolio.html">Portfolio</a>
+    <a class="navlink" href="index.html#stimmen">Kundenstimmen</a>
+    <a class="navlink" href="index.html#kontakt">Kontakt</a>
+    <a class="btn" href="index.html#kontakt">Kostenfreies Erstgespräch <span class="arr">&rarr;</span></a>
+  </div>
+</div>
+
+<main>
+<!-- ============ 1 KOPFBEREICH ============ -->
+<section class="kt-hero">
+  <div class="wrap reveal">
+    <span class="eyebrow">Sprachbasierter KI-Tutor</span>
+    <h1>Freies Sprechen für Beruf und Prüfung im 1:1 üben</h1>
+    <p class="lead">Ein Übungspartner, der das Gespräch selbst führt, nachfragt und Ihre Lehrkräfte entlastet. Konzipiert und gebaut vom E-Learning-Architekten Daniel Egerer.</p>
+    <div class="kt-actions">
+      <!-- PLATZHALTER: Ziel des Buttons festlegen (Live-Prototyp direkt verlinken oder auf Anfrage) -->
+      <a class="btn" href="#ausprobieren">Live-Prototyp ausprobieren <span class="arr">&rarr;</span></a>
+      <a class="link-arrow" href="index.html#kontakt"><span>Kurzes Gespräch vereinbaren</span></a>
+    </div>
+    <p class="ph-inline">Platzhalter: Link zum Live-Prototyp folgt</p>
+  </div>
+</section>
+
+<!-- ============ 2 DAS PROBLEM ============ -->
+<section class="block" id="problem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Die Herausforderung</span>
+      <h2>Gespräche lernt man nur durch Sprechen.</h2>
+    </div>
+    <p class="lead-quote reveal">Vorstellungsgespräch, Fachgespräch, Übergabe im Frühdienst: Solche Gespräche lernt man nur durch Sprechen. Lernvideos, Online-Module und Text-Chatbots helfen dabei kaum. Und in der Gruppe kommt jede Person nur selten selbst zu Wort.</p>
+  </div>
+</section>
+
+<!-- ============ 3 DIE LÖSUNG ============ -->
+<section class="block" id="so-arbeitet-der-tutor">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">So arbeitet der Tutor</span>
+      <h2>Er führt das Gespräch.</h2>
+    </div>
+    <p class="lead-quote solution-text reveal">Anders als ein Chatbot oder ein E-Learning, durch das man sich nur klickt, führt der Tutor selbst: Er spricht mit den Teilnehmenden, stellt Fragen und folgt dabei einem didaktischen Fahrplan für den jeweiligen Kurstag. Die Teilnehmenden antworten frei gesprochen, und der Tutor reagiert darauf wie ein echtes Gegenüber.</p>
+    <div class="tiles">
+      <article class="tile reveal">
+        <h3>Tageskarten</h3>
+        <p>Ein didaktischer Fahrplan je Kurstag: Lernziel aus dem Lehrplan, Wortschatz und Redemittel, Übungen und Rollenspiele in Schwierigkeitsstufen, Kontrollfragen. Die Inhalte entstehen eigens für Ihren Kurs.</p>
+      </article>
+      <article class="tile reveal">
+        <h3>Einstufung</h3>
+        <p>Ein kurzes Gespräch zeigt, wo eine neue Person steht. Danach geht es direkt ins aktuelle Thema, passend für Maßnahmen mit laufendem Einstieg.</p>
+      </article>
+      <article class="tile reveal">
+        <h3>Lernanalyse</h3>
+        <p>Nach den Gesprächen sehen Lehrkräfte in einer Übersicht mit Ampel, wer sicher ist, wer wiederholen sollte und wer Unterstützung braucht.</p>
+      </article>
+      <article class="tile reveal">
+        <h3>Kurze Einheiten</h3>
+        <p>Ein geplanter Baustein von 5 bis 10 Minuten, etwa in der Übungsphase. Keine Dauerbegleitung.</p>
+      </article>
+      <article class="tile reveal">
+        <h3>Zugang ohne App</h3>
+        <p>Im Browser, ohne App und ohne eigenes Passwort, passend zu vorhandenen Lernplattformen. Für die IT Ihrer Einrichtung entsteht kein Aufwand.</p>
+      </article>
+      <article class="tile reveal">
+        <h3>Mehrsprachigkeit</h3>
+        <p>Das Gespräch läuft auf Deutsch. Fehlt ein Fachbegriff, klärt der Tutor ihn kurz in der Herkunftssprache und führt dann auf Deutsch weiter.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 BEISPIELE AUS DER PRAXIS ============ -->
+<section class="block" id="beispiele">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Beispiele aus der Praxis</span>
+      <h2>So sieht Üben mit dem Tutor aus.</h2>
+    </div>
+    <div class="media-wrap reveal">
+      <!-- PLATZHALTER: Demo-Video (ca. 60 Sekunden, ungeschnitten) oder Hörprobe hier einsetzen -->
+      <div class="ph ph-media">
+        <strong>Platzhalter</strong>
+        <span>Demo-Video (rund 60 Sekunden) oder Hörprobe „So klingt der Tutor“</span>
+      </div>
+    </div>
+    <div class="tiles">
+      <article class="tile reveal">
+        <span class="lbl">Bewerbungstraining</span>
+        <p>Ein Teilnehmer übt ein Vorstellungsgespräch für eine Stelle im Lager.</p>
+        <dl><div><dt>Der Tutor</dt><dd>spielt die Arbeitgeberseite, hakt geduldig nach und steigert die Schwierigkeit.</dd></div></dl>
+      </article>
+      <article class="tile reveal">
+        <span class="lbl">Kenntnisprüfung Pflege</span>
+        <p>Eine Pflegefachkraft übt abends die Fallvorstellung: „Frau M., 82 Jahre, nach einem Sturz, beginnende Demenz.“</p>
+        <dl><div><dt>Der Tutor</dt><dd>fragt wie eine Prüferin nach Pflegeproblemen, Maßnahmen und dem Angehörigengespräch und hakt dort nach, wo es stockt.</dd></div></dl>
+      </article>
+      <article class="tile reveal">
+        <span class="lbl">Pflegealltag</span>
+        <p>Eine Auszubildende übt die Übergabe im Frühdienst: „Herr K., 78 Jahre, hat nachts schlecht geschlafen und wenig getrunken.“</p>
+        <dl><div><dt>Der Tutor</dt><dd>spielt die Kollegin der nächsten Schicht und kommt auf Unsicheres zurück.</dd></div></dl>
+      </article>
+      <article class="tile reveal">
+        <span class="lbl">AdA-Prüfung</span>
+        <p>Ein angehender Ausbilder übt das Fachgespräch nach der praktischen Prüfung.</p>
+        <dl><div><dt>Der Tutor</dt><dd>stellt Rückfragen wie im Prüfungsausschuss, so oft wie nötig.</dd></div></dl>
+      </article>
+      <article class="tile reveal">
+        <span class="lbl">Sachkunde § 34a</span>
+        <p>Eine Teilnehmerin übt den mündlichen Prüfungsteil.</p>
+        <dl><div><dt>Der Tutor</dt><dd>stellt prüfungsnahe Fragen und passt den Schwierigkeitsgrad an.</dd></div></dl>
+      </article>
+      <article class="tile reveal">
+        <span class="lbl">Berufliche Integration</span>
+        <p>Mitten im Gespräch fehlt ein Fachbegriff.</p>
+        <dl><div><dt>Der Tutor</dt><dd>klärt ihn kurz in der Herkunftssprache und führt auf Deutsch weiter.</dd></div></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 FÜR WEN ============ -->
+<section class="block" id="fuer-wen">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Für wen</span>
+      <h2>Für Einrichtungen, in denen freies Sprechen zählt.</h2>
+    </div>
+    <div class="tiles two">
+      <article class="tile reveal">
+        <h3>Bildungsträger mit beruflichen Maßnahmen</h3>
+        <p>Volkshochschulen mit AZAV-Zulassung, Bildungswerke, Maßnahmen nach § 45 SGB III, Bewerbungs- und Jobcoaching.</p>
+        <dl>
+          <div><dt>Situation</dt><dd>Laufender Einstieg, heterogene Gruppen, unterschiedliche Deutschkenntnisse und wenig Sprechzeit für die einzelne Person.</dd></div>
+          <div><dt>Nutzen</dt><dd>Jede Person übt im eigenen Tempo, neue Teilnehmende werden eingestuft. Die Lehrkraft gewinnt Zeit für die Gruppe und sieht, wer Unterstützung braucht.</dd></div>
+        </dl>
+      </article>
+      <article class="tile reveal">
+        <h3>Prüfungsakademien</h3>
+        <p>Akademien für IHK- und HWK-Abschlüsse, AdA-Schein, Sachkunde nach § 34a und § 34d, Fachwirte, Meister und die Anerkennung in der Pflege.</p>
+        <dl>
+          <div><dt>Situation</dt><dd>Mündliche Prüfung und Fachgespräch, aufwendiges 1:1-Prüfungscoaching, begrenzte Dozentenkapazität.</dd></div>
+          <div><dt>Nutzen</dt><dd>Das Fachgespräch lässt sich so oft laut üben wie nötig, auch abends von zu Hause. Die Lehrkraft arbeitet gezielt nach.</dd></div>
+        </dl>
+      </article>
+      <article class="tile reveal">
+        <h3>Berufsförderungswerke</h3>
+        <p>Große Einrichtungen mit vielen Lehrgängen und mehreren Standorten.</p>
+        <dl>
+          <div><dt>Situation</dt><dd>Berufsspezifische Gespräche, etwa in der Pflege oder im Kundengespräch.</dd></div>
+          <div><dt>Nutzen</dt><dd>Ein einheitlicher Übungsbaustein über Lehrgänge und Standorte hinweg.</dd></div>
+        </dl>
+      </article>
+      <article class="tile reveal">
+        <h3>Fachverlage und Lehrmittelanbieter</h3>
+        <p>Verlage für Aus- und Weiterbildung.</p>
+        <dl>
+          <div><dt>Situation</dt><dd>Gesucht sind digitale Ergänzungen zum Lehrwerk.</dd></div>
+          <div><dt>Nutzen</dt><dd>Sprachbasiertes Üben als Ergänzung zum eigenen Programm.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 LEHRKRAFT IM MITTELPUNKT ============ -->
+<section class="block" id="lehrkraft">
+  <div class="wrap">
+    <div class="teacher reveal">
+      <div>
+        <span class="eyebrow">Die Rolle der Lehrkraft</span>
+        <h2>Die Lehrkraft bleibt im Mittelpunkt.</h2>
+        <p>Der Tutor entlastet im Unterricht als Dozenten-Assistent und ergänzt die Arbeit Ihrer Lehrkräfte. Nach den Gesprächen sehen Lehrkräfte in einer Übersicht mit Ampel, wer sicher ist, wer wiederholen sollte und wer Unterstützung braucht. Die Bewertung bleibt bei der Lehrkraft.</p>
+      </div>
+      <ul class="checklist">
+        <li>Keine Noten</li>
+        <li>Keine automatischen Entscheidungen</li>
+        <li>Keine Auswertung von Gefühlen</li>
+        <li>Nur Pseudonyme</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 DATENSCHUTZ UND ZUGANG ============ -->
+<section class="block" id="datenschutz-zugang" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Datenschutz und Zugang</span>
+      <h2>Ohne Aufwand für Ihre IT.</h2>
+    </div>
+    <div class="two-col reveal">
+      <div>
+        <p>Teilnehmende erscheinen nur unter Pseudonym. Der Zugang läuft im Browser, ohne App und ohne eigenes Passwort, und passt zu vorhandenen Lernplattformen. Für die IT Ihrer Einrichtung entsteht kein Aufwand.</p>
+        <p>Jedes Projekt erhält ein eigenes Datenschutz- und Zugangskonzept. Eine Datenhaltung in der EU ist möglich.</p>
+      </div>
+      <ul class="plain-list">
+        <li><strong>Sprachtechnik:</strong> bewährte Sprachtechnologie mit hohen Sicherheitszertifizierungen</li>
+        <li><strong>Sprachmodell:</strong> wird je Projekt nach Qualität, Datenschutz und Kosten gewählt</li>
+        <li><strong>Lernanalyse:</strong> ein Hinweis für die Lehrkraft, keine Bewertung</li>
+        <li><strong>Anbieterunabhängig:</strong> Konzept und Inhalte entstehen je Einrichtung</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 SO LÄUFT EIN PROJEKT ============ -->
+<section class="block" id="projektablauf">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">So läuft ein Projekt</span>
+      <h2>In fünf Stufen zum erprobten Prototyp.</h2>
+      <p>Wie bei einem Bauvorhaben geht es Stufe für Stufe voran. Nach jeder Stufe entscheiden Sie, ob es weitergeht.</p>
+    </div>
+    <div class="steps">
+      <span class="path-line"></span>
+      <div class="step reveal"><div class="node">1</div><h3>Grundlagen</h3><p>Bedarf, Zielgruppe, Lehrplan, Geräte und Datenschutz.</p></div>
+      <div class="step reveal"><div class="node">2</div><h3>Vorplanung</h3><p>Einsatzszenarien, Technik- und Betriebsvarianten, Kostenschätzung.</p></div>
+      <div class="step reveal"><div class="node">3</div><h3>Entwurf</h3><p>Detailkonzept, Muster-Tageskarte, Datenschutz- und Zugangskonzept, Kostenberechnung.</p></div>
+      <div class="step reveal"><div class="node">4</div><h3>Prototyp</h3><p>Ein lauffähiger Tutor für fünf Unterrichtstage.</p></div>
+      <div class="step reveal"><div class="node">5</div><h3>Erprobung</h3><p>Simulierte Kurstage mit Ihren Lehrkräften als Testgruppe, noch ohne echte Teilnehmende. Das Ergebnis ist ein Kostenrahmen mit Ausbauplan.</p></div>
+    </div>
+    <div class="after">
+      <article class="tile reveal">
+        <h3>Danach</h3>
+        <p>Der Tutor wächst Block für Block. Inhalte werden einmalig erstellt, Lizenzgebühren für Inhalte fallen nicht an. Im Regelbetrieb betreue ich den Tutor monatlich und gebe Gesprächsminuten ohne Aufschlag weiter. Der Betrieb läuft wahlweise über einen eigenen Account Ihrer Einrichtung oder als Service.</p>
+      </article>
+      <article class="tile reveal">
+        <h3>Meine Zusagen</h3>
+        <ul class="plain-list">
+          <li>Festpreis je Paket</li>
+          <li>Freigabe nach jeder Stufe</li>
+          <li>Überarbeitung bis zur Freigabe im vereinbarten Umfang</li>
+          <li>Transparente laufende Kosten ohne Aufschlag</li>
+        </ul>
+        <p>Preise nenne ich Ihnen gern im Gespräch.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 ÜBER DANIEL EGERER ============ -->
+<section class="block" id="ansprechpartner">
+  <div class="wrap about">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Ihr Ansprechpartner</span>
+      <h2>Beraten und bauen aus einer Hand.</h2>
+    </div>
+    <div class="reveal">
+      <p>Daniel Egerer ist E-Learning-Architekt für sprachbasierte KI-Tutoren: vom ersten Impuls über die didaktische Übersetzung bis zum schlüsselfertigen System, mit Verantwortung für die Einführung.</p>
+      <!-- PLATZHALTER: Jahresangabe zur Erfahrung (Briefing „10 / 8 Jahre GF“ vs. Website „15+ Jahre“) nach Klärung ergänzen -->
+      <p>Langjährige Erfahrung im digitalen Lernen, unter anderem als Geschäftsführer einer E-Learning-Agentur. <span class="ph-inline">Platzhalter: Jahresangabe folgt</span></p>
+      <p>Als E-Learning-Architekt berate ich nicht nur, ich baue das System auch. Ich begleite Sie von der ersten Bedarfsklärung bis zum Regelbetrieb.</p>
+      <p>Ein Pilotprojekt mit einer Volkshochschule für berufsbezogene Maßnahmen mit laufendem Einstieg ist im Aufbau.</p>
+      <!-- PLATZHALTER: Referenz des Pilotprojekts erst nach ausdrücklicher Freigabe -->
+      <div class="ph">
+        <strong>Platzhalter</strong>
+        <span>Referenz aus dem Pilotprojekt, erst nach Referenzfreigabe</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HÄUFIGE FRAGEN ============ -->
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Häufige Fragen</span>
+      <h2>Was Einrichtungen vorab wissen möchten</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq">
+        <summary>Welche Rolle hat die Lehrkraft? <span class="plus" aria-hidden="true"></span></summary>
+        <div class="ans">Die Lehrkraft bleibt im Mittelpunkt. Der Tutor ist ein 1:1-Übungspartner, der im Unterricht entlastet und ergänzt. Die Lernanalyse ist ein Hinweis, die Bewertung bleibt bei der Lehrkraft.</div>
+      </details>
+      <details class="faq">
+        <summary>Brauchen Teilnehmende eine App? <span class="plus" aria-hidden="true"></span></summary>
+        <div class="ans">Nein. Der Tutor läuft im Browser, ohne App und ohne eigenes Passwort, und passt zu vorhandenen Lernplattformen.</div>
+      </details>
+      <details class="faq">
+        <summary>Wo werden die Daten verarbeitet? <span class="plus" aria-hidden="true"></span></summary>
+        <div class="ans">Teilnehmende erscheinen nur unter Pseudonym. Jedes Projekt erhält ein eigenes Datenschutz- und Zugangskonzept, eine Datenhaltung in der EU ist möglich.</div>
+      </details>
+      <details class="faq">
+        <summary>Welche Inhalte kann der Tutor üben? <span class="plus" aria-hidden="true"></span></summary>
+        <div class="ans">Berufliche Gespräche und Prüfungsgespräche, zum Beispiel Vorstellungsgespräche, Fachgespräche, Fallvorstellungen oder die Übergabe im Schichtdienst. Grundlage ist Ihr Lehrplan: Für jeden Kurstag entsteht eine eigene Tageskarte mit Lernziel, Redemitteln und Rollenspielen.</div>
+      </details>
+      <details class="faq">
+        <summary>Wie lange dauert ein Projekt bis zum Prototyp? <span class="plus" aria-hidden="true"></span></summary>
+        <!-- PLATZHALTER: Dauer erst nach Freigabe durch Daniel nennen -->
+        <div class="ans"><span class="ph-inline">Platzhalter: Dauer folgt nach Freigabe</span></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABSCHLUSS ============ -->
+<section class="kt-cta" id="ausprobieren">
+  <div class="wrap reveal">
+    <span class="eyebrow">Ausprobieren</span>
+    <h2>Klingt das für Ihre Einrichtung interessant?</h2>
+    <p>Eine kurze Nachricht genügt, dann schicke ich Ihnen den Live-Prototyp zum Ausprobieren. Mich interessiert Ihre ehrliche Einschätzung, wo so ein Ansatz in Ihrem Alltag trägt und wo er noch hakt.</p>
+    <!-- PLATZHALTER: Live-Prototyp direkt verlinken oder nur auf Anfrage? -->
+    <div class="ph">
+      <strong>Platzhalter</strong>
+      <span>Live-Prototyp: direkter Link oder Versand auf Anfrage, Entscheidung offen</span>
+    </div>
+    <div class="kt-actions">
+      <a class="btn" href="index.html#kontakt">Kurze Nachricht schreiben <span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-bottom">
+      <span>&copy; Egerer Synergie &middot; <span class="slash">//</span> DIGITALES LERNEN MIT KI</span>
+      <div class="foot-links">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.querySelector('header.site');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenu = () => {
+    mobileMenu.classList.remove('open');
+    menuToggle.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded','false');
+    document.body.classList.remove('menu-open');
+  };
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggle.classList.toggle('open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    document.body.classList.toggle('menu-open', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+</script>
+</body>
+</html>

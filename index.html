@@ -200,6 +200,18 @@
   .leistung-row h3{font-size:1.125rem;font-weight:700;color:var(--ink);line-height:1.3}
   .leistung-row .lr-desc{color:var(--ink-70);font-size:1rem;line-height:1.55}
 
+  /* ---------- KI-Tutor-Teaser ---------- */
+  .tutor-teaser{display:grid;grid-template-columns:minmax(200px,336px) 1fr auto;gap:12px clamp(20px,3vw,40px);align-items:center;margin-top:clamp(32px,4vw,48px);background:var(--card);border-radius:12px;padding:clamp(24px,3.5vw,36px);transition:background .25s ease}
+  .tutor-teaser:hover{background:var(--card-pressed)}
+  .tutor-teaser:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+  .tutor-teaser .eyebrow{grid-column:1 / -1}
+  .tutor-teaser .tt-title{font-size:1.375rem;font-weight:700;color:var(--ink);line-height:1.25}
+  .tutor-teaser .tt-text{color:var(--ink-70);font-size:1rem;line-height:1.55}
+  .tutor-teaser .tt-link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--petrol);white-space:nowrap}
+  .tutor-teaser .tt-link span:first-child{border-bottom:1px solid currentColor}
+  .tutor-teaser .tt-link .arr{transition:transform .25s ease}
+  .tutor-teaser:hover .tt-link .arr{transform:translateX(4px)}
+  @media(max-width:860px){.tutor-teaser{grid-template-columns:1fr}}
   /* ---------- challenges ---------- */
   .challenge{background:var(--card);color:var(--ink-70);border-radius:12px;padding:clamp(36px,5vw,64px)}
   .challenge .eyebrow{color:var(--petrol)}
@@ -393,10 +405,10 @@
     </a>
     <nav class="nav-links">
       <a class="navlink" href="#leistungen">Leistungen</a>
+      <a class="navlink" href="ki-tutor.html">KI-Tutor</a>
       <a class="navlink" href="#ueber-mich">Über mich</a>
       <a class="navlink" href="portfolio.html">Portfolio</a>
       <a class="navlink" href="#stimmen">Kundenstimmen</a>
-      <a class="navlink" href="#prozess">Ablauf</a>
       <a class="navlink" href="#kontakt">Kontakt</a>
     </nav>
     <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
@@ -407,10 +419,10 @@
 <div class="mobile-menu" id="mobileMenu">
   <div class="wrap">
     <a class="navlink" href="#leistungen">Leistungen</a>
+    <a class="navlink" href="ki-tutor.html">KI-Tutor</a>
     <a class="navlink" href="#ueber-mich">Über mich</a>
     <a class="navlink" href="portfolio.html">Portfolio</a>
     <a class="navlink" href="#stimmen">Kundenstimmen</a>
-    <a class="navlink" href="#prozess">Ablauf</a>
     <a class="navlink" href="#kontakt">Kontakt</a>
     <a class="btn" href="#kontakt">Kostenfreies Erstgespräch <span class="arr">&rarr;</span></a>
   </div>
@@ -482,6 +494,13 @@
         <p class="lr-desc">Kein allgemeines KI-Training, sondern Workshops und Coaching, zugeschnitten auf E-Learning und digitales Lernen – damit Ihr Team KI gezielt für Curriculum, Content und Lernplattform einsetzen kann.</p>
       </article>
     </div>
+
+    <a class="tutor-teaser reveal" href="ki-tutor.html">
+      <span class="eyebrow">Neu</span>
+      <span class="tt-title">Sprachbasierter KI-Tutor</span>
+      <span class="tt-text">Teilnehmende üben Vorstellungs-, Fach- und Prüfungsgespräche frei sprechend im 1:1. Der Tutor führt das Gespräch, fragt nach und entlastet Ihre Lehrkräfte.</span>
+      <span class="tt-link"><span>Mehr zum KI-Tutor</span> <span class="arr" aria-hidden="true">&rarr;</span></span>
+    </a>
   </div>
 </section>
 
