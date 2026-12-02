@@ -202,17 +202,6 @@
   .cmp-new h3{color:var(--ink)}
   .cmp-new li{color:var(--ink)}
   .cmp-new li::before{content:"//";font-family:"IBM Plex Mono",monospace;font-weight:700;letter-spacing:-.12em;color:var(--amber);margin-right:.6em}
-  /* ---------- Lernanalyse-Ansicht ---------- */
-  .dash{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.5vw,24px);align-self:center}
-  .dash-head{display:flex;justify-content:space-between;gap:12px;font-size:.8125rem;font-weight:600;color:var(--ink-70);margin-bottom:12px}
-  .dash-head span:last-child{color:var(--ink-45);font-weight:500}
-  .dash table{width:100%;border-collapse:collapse;font-size:.9375rem}
-  .dash th{text-align:left;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-45);padding:8px 0;border-bottom:1px solid var(--line)}
-  .dash td{padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}
-  .dash td:first-child{color:var(--ink-70);padding-right:12px;white-space:nowrap}
-  .amp{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
-  .amp-g{background:#5E9C6B}.amp-y{background:#D9A932}.amp-r{background:#C8553D}
-  .dash figcaption{margin-top:12px;font-size:.8125rem;color:var(--ink-70)}
   /* ---------- Gesprächsblasen ---------- */
   .turns{list-style:none;display:flex;flex-direction:column;gap:14px}
   .turn{border-radius:12px;padding:18px 22px;max-width:92%}
@@ -238,14 +227,6 @@
   .tile dd{color:var(--ink-70);font-size:1rem}
   .solution-text{margin-bottom:clamp(36px,5vw,56px)}
 
-  /* ---------- Lehrkraft ---------- */
-  .teacher{background:var(--card);border-radius:12px;padding:clamp(36px,5vw,64px);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,4vw,56px)}
-  @media(max-width:860px){.teacher{grid-template-columns:1fr}}
-  .teacher h2{font-size:clamp(1.7rem,4vw,2rem);margin:.5em 0 .6em}
-  .teacher p{color:var(--ink);font-size:1.0625rem;max-width:56ch}
-  .checklist{list-style:none;border-top:1px solid var(--line);align-self:end}
-  .checklist li{padding:.85em 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;display:flex;gap:.7em;align-items:baseline}
-  .checklist li::before{content:"//";font-family:"IBM Plex Mono",monospace;font-weight:700;letter-spacing:-.12em;color:var(--amber)}
 
   /* ---------- Datenschutz ---------- */
   .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;align-items:start}
@@ -464,32 +445,6 @@
           <div><dt>Nutzen</dt><dd>Sprachbasiertes Üben als Ergänzung zum eigenen Programm.</dd></div>
         </dl>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 6 LEHRKRAFT IM MITTELPUNKT ============ -->
-<section class="block" id="lehrkraft">
-  <div class="wrap">
-    <div class="teacher reveal">
-      <div>
-        <span class="eyebrow">Die Rolle der Lehrkraft</span>
-        <h2>Die Lehrkraft bleibt im Mittelpunkt.</h2>
-        <p>Der Tutor entlastet im Unterricht als Dozenten-Assistent und ergänzt die Arbeit Ihrer Lehrkräfte. Nach den Gesprächen sehen Lehrkräfte in einer Übersicht mit Ampel, wer sicher ist, wer wiederholen sollte und wer Unterstützung braucht. Die Bewertung bleibt bei der Lehrkraft.</p>
-      </div>
-      <figure class="dash" aria-label="Beispielansicht der Lernanalyse">
-        <div class="dash-head"><span>Lernanalyse · Kurstag 12</span><span>Beispielansicht</span></div>
-        <table>
-          <thead><tr><th scope="col">Teilnehmende</th><th scope="col">Stand</th></tr></thead>
-          <tbody>
-            <tr><td>Teilnehmer 07</td><td><span class="amp amp-g" aria-hidden="true"></span>sicher</td></tr>
-            <tr><td>Teilnehmerin 03</td><td><span class="amp amp-g" aria-hidden="true"></span>sicher</td></tr>
-            <tr><td>Teilnehmer 11</td><td><span class="amp amp-y" aria-hidden="true"></span>wiederholen: Redemittel Rückfrage</td></tr>
-            <tr><td>Teilnehmerin 05</td><td><span class="amp amp-r" aria-hidden="true"></span>Unterstützung: Fachbegriffe</td></tr>
-          </tbody>
-        </table>
-        <figcaption>Nur Pseudonyme. Keine Noten, keine automatischen Entscheidungen, keine Auswertung von Gefühlen.</figcaption>
-      </figure>
     </div>
   </div>
 </section>
