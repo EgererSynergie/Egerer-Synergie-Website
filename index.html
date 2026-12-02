@@ -749,7 +749,9 @@
       </div>
     </div>
 
-    <form class="contact reveal" id="contactForm" action="https://formspree.io/f/mwlkrdrd" method="POST" novalidate>
+    <form class="contact reveal" id="contactForm" name="kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="kontakt">
+      <p class="hp-field" hidden aria-hidden="true"><label>Bitte nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div class="row2">
         <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
@@ -860,18 +862,18 @@
     btn.disabled = true;
     btn.innerHTML = 'Wird gesendet …';
 
-    fetch(f.action, {
+    // Anfragen gehen an Netlify Forms (Formular „kontakt“, Benachrichtigung per E-Mail).
+    const request = fetch('/', {
       method: 'POST',
-      body: new FormData(f),
-      headers: { 'Accept': 'application/json' }
-    }).then(function(response){
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(f)).toString()
+    });
+    request.then(function(response){
       if(response.ok){
         f.hidden = true;
         successEl.hidden = false;
       } else {
-        return response.json().then(function(data){
-          throw new Error((data && data.errors && data.errors.map(e=>e.message).join(', ')) || 'Fehler beim Senden.');
-        });
+        throw new Error('Fehler beim Senden (' + response.status + ').');
       }
     }).catch(function(){
       errorEl.textContent = 'Da ist leider etwas schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt per E-Mail.';
